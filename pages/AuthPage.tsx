@@ -40,7 +40,7 @@ const LoginForm: React.FC<{ setAuthMode: (mode: "login" | "register" | "forgot")
     try {
       await login(email, password);
     } catch (err) {
-      showNotification(t("invalidCredentials"), "error");
+      showNotification(err.message, "error");
     }
   };
 
